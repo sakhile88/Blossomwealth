@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blossom – Find Your Wellness Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blossom: #C1727A;
+    --bloom: #E8A4A9;
+    --petal: #F9EEF0;
+    --sage: #7A9B8A;
+    --cream: #FDF8F5;
+    --ink: #1E1A1B;
+    --mist: #8D8082;
+    --white: #FFFFFF;
+    --green: #25D366;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
+
+  /* HEADER */
+  header {
+    background: var(--white);
+    padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #f0e8e9;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--blossom); letter-spacing: 1px; }
+  .logo span { color: var(--sage); font-style: italic; }
+  .tagline { font-size: 12px; color: var(--mist); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* HERO */
+  #hero { text-align: center; padding: 72px 24px 56px; background: linear-gradient(160deg, var(--petal) 0%, var(--cream) 60%); }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--sage); margin-bottom: 16px; font-weight: 500; }
+  #hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px,6vw,64px); font-weight: 600; line-height: 1.1; color: var(--ink); margin-bottom: 20px; }
+  #hero h1 em { color: var(--blossom); font-style: italic; }
+  #hero p { font-size: 16px; color: var(--mist); max-width: 480px; margin: 0 auto 36px; line-height: 1.7; font-weight: 300; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--blossom); color: white; border: none; padding: 16px 40px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; border-radius: 50px; cursor: pointer; transition: all .25s ease; letter-spacing: .5px; }
+  .btn-primary:hover { background: #a55860; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(193,114,122,.3); }
+  .btn-wa-hero { background: var(--green); color: white; border: none; padding: 16px 40px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; border-radius: 50px; cursor: pointer; transition: all .25s ease; display: flex; align-items: center; gap: 8px; }
+  .btn-wa-hero:hover { background: #1fba57; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
+
+  /* TRUST */
+  .trust-strip { display: flex; justify-content: center; gap: 36px; padding: 28px 24px; background: var(--white); border-bottom: 1px solid #f0e8e9; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mist); }
+  .trust-item .dot { width: 6px; height: 6px; background: var(--sage); border-radius: 50%; flex-shrink: 0; }
+
+  /* QUIZ */
+  #quiz-section { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; display: none; }
+  .progress-bar-wrap { margin-bottom: 36px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--mist); margin-bottom: 8px; }
+  .progress-track { height: 4px; background: #f0e0e2; border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--bloom), var(--blossom)); border-radius: 4px; transition: width .5s ease; }
+  .question-card { background: var(--white); border-radius: 20px; padding: 40px 36px; box-shadow: 0 4px 32px rgba(30,26,27,.07); }
+  .q-number { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--bloom); font-weight: 500; margin-bottom: 12px; }
+  .question-card h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px,4vw,30px); font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+  .question-card .q-sub { font-size: 14px; color: var(--mist); margin-bottom: 28px; font-weight: 300; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .options-grid.single-col { grid-template-columns: 1fr; }
+  .option-btn { background: var(--petal); border: 2px solid transparent; border-radius: 14px; padding: 16px 18px; text-align: left; cursor: pointer; transition: all .2s ease; display: flex; align-items: flex-start; gap: 12px; font-family: 'DM Sans', sans-serif; }
+  .option-btn:hover { border-color: var(--bloom); background: #fff0f2; }
+  .option-btn.selected { border-color: var(--blossom); background: #fff5f6; }
+  .option-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .option-text { font-size: 14px; color: var(--ink); line-height: 1.4; }
+  .option-text strong { font-weight: 500; display: block; margin-bottom: 2px; }
+  .option-text small { color: var(--mist); font-size: 12px; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+  .btn-back { background: none; border: none; color: var(--mist); font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; padding: 8px 0; }
+  .btn-back:hover { color: var(--ink); }
+  .btn-next { background: var(--blossom); color: white; border: none; padding: 14px 32px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s ease; opacity: .4; pointer-events: none; }
+  .btn-next.active { opacity: 1; pointer-events: all; }
+  .btn-next.active:hover { background: #a55860; transform: translateY(-1px); }
+
+  /* LOADING */
+  #loading-section { display: none; text-align: center; padding: 80px 24px; max-width: 480px; margin: 0 auto; }
+  .loading-bloom { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--bloom), var(--blossom)); margin: 0 auto 32px; animation: pulse 1.6s ease-in-out infinite; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.12);opacity:.8} }
+  #loading-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 12px; }
+  #loading-section p { color: var(--mist); font-size: 15px; font-weight: 300; line-height: 1.7; }
+
+  /* RESULTS */
+  #results-section { display: none; max-width: 800px; margin: 0 auto; padding: 48px 24px 80px; }
+  .results-header { text-align: center; margin-bottom: 40px; }
+  .results-header .badge { display: inline-block; background: var(--petal); color: var(--blossom); font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 6px 18px; border-radius: 50px; margin-bottom: 20px; }
+  .results-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px,5vw,44px); font-weight: 600; line-height: 1.2; margin-bottom: 12px; }
+  .results-header p { color: var(--mist); font-size: 15px; font-weight: 300; line-height: 1.7; max-width: 500px; margin: 0 auto; }
+  .ai-insight { background: linear-gradient(135deg, var(--petal), #fff5f0); border-left: 4px solid var(--blossom); border-radius: 16px; padding: 24px 28px; margin-bottom: 36px; font-size: 15px; line-height: 1.8; color: var(--ink); font-weight: 300; }
+  .ai-insight strong { font-weight: 500; color: var(--blossom); }
+  .ai-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 8px; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 20px; margin-bottom: 40px; }
+  .product-card { background: var(--white); border-radius: 18px; padding: 28px 24px; box-shadow: 0 2px 20px rgba(30,26,27,.06); transition: transform .2s ease, box-shadow .2s ease; position: relative; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(193,114,122,.15); }
+  .product-card.top-pick::before { content: '★ Top Pick'; position: absolute; top: -10px; right: 16px; background: var(--blossom); color: white; font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 50px; }
+  .product-emoji { font-size: 36px; margin-bottom: 16px; display: block; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .product-reason { font-size: 13px; color: var(--mist); line-height: 1.6; font-weight: 300; margin-bottom: 16px; }
+  .match-bar { height: 3px; background: #f0e0e2; border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
+  .match-fill { height: 100%; background: linear-gradient(90deg, var(--bloom), var(--blossom)); border-radius: 3px; }
+  .match-pct { font-size: 11px; color: var(--blossom); font-weight: 500; }
+
+  /* ORDER FORM */
+  #order-section { display: none; max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+  .order-header { text-align: center; margin-bottom: 36px; }
+  .order-header .badge { display: inline-block; background: #e8f7ee; color: var(--sage); font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 6px 18px; border-radius: 50px; margin-bottom: 20px; }
+  .order-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px,5vw,38px); font-weight: 600; margin-bottom: 10px; }
+  .order-header p { color: var(--mist); font-size: 14px; font-weight: 300; line-height: 1.7; }
+  .order-card { background: var(--white); border-radius: 20px; padding: 36px 32px; box-shadow: 0 4px 32px rgba(30,26,27,.07); }
+  .field-group { margin-bottom: 22px; }
+  .field-group label { display: block; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 8px; letter-spacing: .3px; }
+  .field-group label span { color: var(--blossom); }
+  .field-group input, .field-group textarea, .field-group select {
+    width: 100%; padding: 14px 16px; border: 2px solid #f0e0e2; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink); background: var(--petal);
+    transition: border-color .2s ease; outline: none; resize: vertical;
+  }
+  .field-group input:focus, .field-group textarea:focus, .field-group select:focus { border-color: var(--blossom); background: white; }
+  .field-group textarea { min-height: 90px; }
+  .section-divider { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--sage); font-weight: 500; margin: 28px 0 18px; padding-bottom: 8px; border-bottom: 1px solid #f0e0e2; }
+  .delivery-toggle { display: flex; gap: 12px; margin-bottom: 18px; }
+  .toggle-btn { flex: 1; padding: 14px; border: 2px solid #f0e0e2; border-radius: 12px; background: var(--petal); font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; transition: all .2s; color: var(--mist); }
+  .toggle-btn.active { border-color: var(--blossom); background: #fff5f6; color: var(--ink); font-weight: 500; }
+
+  /* Order items */
+  .order-items { margin-bottom: 8px; }
+  .order-item-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .order-item-row select { flex: 1; }
+  .order-item-row input[type="number"] { width: 72px; flex-shrink: 0; text-align: center; }
+  .btn-remove-item { background: none; border: none; color: var(--mist); font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: color .2s; flex-shrink: 0; }
+  .btn-remove-item:hover { color: var(--blossom); }
+  .btn-add-item { background: none; border: 2px dashed #f0e0e2; color: var(--mist); font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 10px 18px; border-radius: 10px; cursor: pointer; width: 100%; transition: all .2s; margin-bottom: 4px; }
+  .btn-add-item:hover { border-color: var(--bloom); color: var(--blossom); }
+
+  /* Submit */
+  .btn-submit-order { width: 100%; padding: 18px; background: var(--green); color: white; border: none; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer; transition: all .25s ease; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; }
+  .btn-submit-order:hover { background: #1fba57; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.35); }
+  .order-note { text-align: center; font-size: 12px; color: var(--mist); margin-top: 14px; line-height: 1.6; }
+
+  /* RESULTS CTA */
+  .results-cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .btn-place-order { background: var(--green); color: white; border: none; padding: 16px 36px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: all .25s ease; display: flex; align-items: center; gap: 8px; }
+  .btn-place-order:hover { background: #1fba57; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
+  .btn-wa-direct { background: var(--petal); color: var(--blossom); border: 2px solid var(--bloom); padding: 14px 28px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .25s; }
+  .btn-wa-direct:hover { background: white; border-color: var(--blossom); }
+
+  .retake-link { text-align: center; margin-top: 24px; font-size: 13px; color: var(--mist); }
+  .retake-link button { background: none; border: none; color: var(--blossom); cursor: pointer; text-decoration: underline; font-size: 13px; font-family: 'DM Sans', sans-serif; }
+
+  /* ORDER SUCCESS */
+  #success-section { display: none; text-align: center; padding: 80px 24px; max-width: 520px; margin: 0 auto; }
+  .success-icon { font-size: 64px; margin-bottom: 24px; }
+  #success-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; margin-bottom: 14px; }
+  #success-section p { color: var(--mist); font-size: 15px; font-weight: 300; line-height: 1.8; margin-bottom: 28px; }
+  .order-ref { background: var(--petal); border-radius: 12px; padding: 16px 24px; font-size: 13px; color: var(--mist); margin-bottom: 28px; }
+  .order-ref strong { color: var(--blossom); display: block; font-size: 18px; margin-bottom: 4px; }
+
+  /* FLOATING WA BUTTON */
+  .wa-float { position: fixed; bottom: 28px; right: 24px; z-index: 200; }
+  .wa-float a { display: flex; align-items: center; gap: 10px; background: var(--green); color: white; padding: 14px 22px; border-radius: 50px; text-decoration: none; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; box-shadow: 0 6px 24px rgba(37,211,102,.45); transition: all .25s; }
+  .wa-float a:hover { background: #1fba57; transform: translateY(-2px); }
+  .wa-float-icon { font-size: 20px; }
+
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .question-card, .order-card { padding: 24px 18px; }
+    .trust-strip { gap: 18px; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .delivery-toggle { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Blossom <span>Wellness</span></div>
+  <div class="tagline">Bloom from within</div>
+</header>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <a href="https://wa.me/27658830033?text=Hi%20Blossom!%20%F0%9F%8C%B8%20I%27d%20like%20to%20place%20an%20order%20or%20ask%20a%20question." target="_blank" rel="noopener">
+    <span class="wa-float-icon">💬</span> Chat with us
+  </a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Open 24 hours · 7 days a week</div>
+  <h1>What does your body<br/><em>actually</em> need?</h1>
+  <p>Take a 2-minute quiz to find your perfect Blossom match — then place your order right here, any time of day or night.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="startQuiz()">Take the Wellness Quiz →</button>
+    <button class="btn-wa-hero" onclick="goDirectOrder()">🛒 Order Now — Skip Quiz</button>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-item"><div class="dot"></div> 15 curated products</div>
+  <div class="trust-item"><div class="dot"></div> AI-matched to your goals</div>
+  <div class="trust-item"><div class="dot"></div> Order via WhatsApp 24/7</div>
+  <div class="trust-item"><div class="dot"></div> Delivery or collection</div>
+</div>
+
+<!-- QUIZ -->
+<section id="quiz-section">
+  <div class="progress-bar-wrap">
+    <div class="progress-meta">
+      <span id="progress-label">Question 1 of 6</span>
+      <span id="progress-pct">17%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:17%"></div></div>
+  </div>
+  <div class="question-card" id="question-card"></div>
+  <div class="quiz-nav">
+    <button class="btn-back" id="btn-back" onclick="goBack()">← Back</button>
+    <button class="btn-next" id="btn-next" onclick="goNext()">Continue →</button>
+  </div>
+</section>
+
+<!-- LOADING -->
+<section id="loading-section">
+  <div class="loading-bloom">🌸</div>
+  <h2>Analysing your profile…</h2>
+  <p>Our wellness AI is reviewing your answers and matching you with the right Blossom products for your body and goals.</p>
+</section>
+
+<!-- RESULTS -->
+<section id="results-section">
+  <div class="results-header">
+    <div class="badge">Your Wellness Match</div>
+    <h2 id="results-headline">Your Blossom Routine</h2>
+    <p id="results-sub">Based on your answers, here are the products your body will love most.</p>
+  </div>
+  <div class="ai-label">✦ Personalised Insight</div>
+  <div class="ai-insight" id="ai-insight">Loading your insight…</div>
+  <div class="products-grid" id="products-grid"></div>
+
+  <div class="results-cta-row">
+    <button class="btn-place-order" onclick="goToOrderForm()">🛒 Place My Order Now</button>
+    <button class="btn-wa-direct" id="wa-direct-btn" onclick="openWaDirect()">💬 Chat on WhatsApp Instead</button>
+  </div>
+  <div class="retake-link">Not quite right? <button onclick="resetQuiz()">Retake the quiz</button></div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order-section">
+  <div class="order-header">
+    <div class="badge">24/7 Order Form</div>
+    <h2>Place Your Blossom Order</h2>
+    <p>Fill in your details below. We'll receive your order on WhatsApp and confirm within a few hours — even overnight.</p>
+  </div>
+
+  <div class="order-card">
+    <!-- CONTACT -->
+    <div class="section-divider">Your Details</div>
+    <div class="field-group">
+      <label>Full Name <span>*</span></label>
+      <input type="text" id="ord-name" placeholder="e.g. Nomvula Dlamini" />
+    </div>
+    <div class="field-group">
+      <label>WhatsApp / Phone Number <span>*</span></label>
+      <input type="tel" id="ord-phone" placeholder="e.g. 082 123 4567" />
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="section-divider">Your Products</div>
+    <div class="order-items" id="order-items"></div>
+    <button class="btn-add-item" onclick="addOrderItem()">+ Add another product</button>
+
+    <!-- DELIVERY -->
+    <div class="section-divider">Delivery Method</div>
+    <div class="delivery-toggle">
+      <button class="toggle-btn active" id="btn-delivery" onclick="setDelivery('delivery')">🚚 Delivery to my address</button>
+      <button class="toggle-btn" id="btn-collect" onclick="setDelivery('collect')">🏪 I'll collect</button>
+    </div>
+    <div id="address-fields">
+      <div class="field-group">
+        <label>Street Address <span>*</span></label>
+        <input type="text" id="ord-street" placeholder="e.g. 14 Blossom Street, Apt 3" />
+      </div>
+      <div class="field-group">
+        <label>Suburb / Area <span>*</span></label>
+        <input type="text" id="ord-suburb" placeholder="e.g. Umlazi" />
+      </div>
+      <div class="field-group">
+        <label>City <span>*</span></label>
+        <input type="text" id="ord-city" placeholder="e.g. Durban" />
+      </div>
+    </div>
+    <div id="collect-note" style="display:none; background:var(--petal); border-radius:12px; padding:16px 18px; font-size:14px; color:var(--mist); line-height:1.6;">
+      📍 Our team will confirm the collection address with you on WhatsApp after you submit your order.
+    </div>
+
+    <!-- SPECIAL NOTES -->
+    <div class="section-divider">Anything else?</div>
+    <div class="field-group">
+      <label>Special Instructions or Questions (optional)</label>
+      <textarea id="ord-notes" placeholder="e.g. Please call before delivery. Or: I have a question about Shrink AM dosage."></textarea>
+    </div>
+
+    <button class="btn-submit-order" onclick="submitOrder()">
+      <span>💬</span> Send My Order on WhatsApp
+    </button>
+    <p class="order-note">
+      🔒 Your details go directly to Blossom via WhatsApp — never stored or shared.<br/>
+      We confirm all orders within a few hours, 7 days a week.
+    </p>
+  </div>
+
+  <div class="retake-link" style="margin-top:20px;">
+    <button onclick="goBackToResults()">← Back to my product matches</button>
+  </div>
+</section>
+
+<!-- SUCCESS -->
+<section id="success-section">
+  <div class="success-icon">🌸</div>
+  <h2>Order Sent!</h2>
+  <div class="order-ref"><strong id="order-ref-num">#BL-000000</strong>Your order reference number</div>
+  <p>Your order has been sent to Blossom on WhatsApp. Keep an eye on your phone — we'll confirm your order and send payment details shortly.</p>
+  <button class="btn-primary" onclick="resetAll()">Start a new order</button>
+</section>
+
+<script>
+const WA_NUMBER = "27658830033";
+
+const questions = [
+  { id:"goal", q:"What's your main wellness goal right now?", sub:"Pick the one that resonates most.", options:[
+    {icon:"⚖️",label:"Lose weight",desc:"Reduce body fat and feel lighter",value:"weight"},
+    {icon:"🌸",label:"Hormonal balance",desc:"Regulate my cycle and mood",value:"hormones"},
+    {icon:"💃",label:"Libido & energy",desc:"Feel more vibrant and alive",value:"libido"},
+    {icon:"🌿",label:"Gut & digestion",desc:"Improve bloating and gut health",value:"gut"},
+  ]},
+  { id:"gender", q:"Which products are you shopping for?", sub:"This helps us tailor product suggestions.", options:[
+    {icon:"🌺",label:"For me — I'm a woman",desc:null,value:"female"},
+    {icon:"🦁",label:"For me — I'm a man",desc:null,value:"male"},
+    {icon:"💝",label:"For my partner",desc:null,value:"partner"},
+    {icon:"🎁",label:"For someone else",desc:null,value:"gift"},
+  ]},
+  { id:"challenge", q:"What's your biggest daily challenge?", sub:"Be honest — this shapes your recommendation.", options:[
+    {icon:"🍩",label:"Cravings & appetite",desc:"Hard to resist food urges",value:"cravings"},
+    {icon:"😴",label:"Low energy & sleep",desc:"Tired during the day, restless at night",value:"energy"},
+    {icon:"🤰",label:"Bloating & discomfort",desc:"My gut feels off regularly",value:"bloating"},
+    {icon:"😞",label:"Low confidence",desc:"I don't feel my best in my body",value:"confidence"},
+  ]},
+  { id:"timing", q:"When do you prefer to take wellness products?", sub:"We'll match products that fit your lifestyle.", options:[
+    {icon:"🌅",label:"Morning",desc:"Start the day right",value:"morning"},
+    {icon:"🌙",label:"Evening / Night",desc:"Wind down and recover",value:"night"},
+    {icon:"☀️🌙",label:"Both AM & PM",desc:"Happy with a full routine",value:"both"},
+    {icon:"🎲",label:"Flexible / No preference",desc:null,value:"any"},
+  ]},
+  { id:"skin", q:"Are you interested in skin and anti-ageing support?", sub:"Some of our products go beyond the body.", options:[
+    {icon:"✨",label:"Yes, absolutely",desc:"Glow and youthfulness matter to me",value:"yes"},
+    {icon:"🙅",label:"Not my focus right now",desc:null,value:"no"},
+  ]},
+  { id:"routine", q:"How would you describe your current wellness routine?", sub:"No judgement — this helps us calibrate.", options:[
+    {icon:"🌱",label:"Just starting out",desc:"I'm new to supplements",value:"beginner"},
+    {icon:"📋",label:"Occasional",desc:"I try things here and there",value:"occasional"},
+    {icon:"💪",label:"Consistent",desc:"I have habits in place",value:"consistent"},
+    {icon:"🏆",label:"Advanced",desc:"I'm very intentional about wellness",value:"advanced"},
+  ]},
+];
+
+const productCatalog = {
+  "Luna Bloom Juice":         {emoji:"🌸",tags:["hormones","female","partner"]},
+  "Lady Bloom Juice":         {emoji:"💃",tags:["libido","female","partner","hormones"]},
+  "King Bloom Juice":         {emoji:"🦁",tags:["libido","male","gift","energy"]},
+  "B Drops":                  {emoji:"🔥",tags:["weight","cravings","fat"]},
+  "Shrink AM":                {emoji:"🌅",tags:["weight","morning","cravings","confidence"]},
+  "Shrink PM":                {emoji:"🌙",tags:["weight","night","energy","sleep"]},
+  "Gut Cleanse":              {emoji:"🌿",tags:["gut","bloating"]},
+  "Detox Tea":                {emoji:"🍵",tags:["gut","bloating","weight"]},
+  "CraveBlock Drops":         {emoji:"🚫",tags:["cravings","weight","confidence"]},
+  "Collagen & Berberine Slimming Shake":{emoji:"🥤",tags:["weight","skin","confidence"]},
+  "Gfrag Collagen Booster":   {emoji:"✨",tags:["skin","confidence","advanced"]},
+  "Gfrag Ever Youth Gummies": {emoji:"💊",tags:["skin","youth","beginner"]},
+  "Gfrag Gut-Amine":          {emoji:"🧬",tags:["gut","bloating","advanced"]},
+  "Gfrag Magnesium Powder":   {emoji:"⚡",tags:["energy","night","sleep"]},
+  "Gfrag Collagen 250g":      {emoji:"💅",tags:["skin","collagen","consistent"]},
+};
+const allProductNames = Object.keys(productCatalog);
+
+let current = 0, answers = {}, selected = null;
+let lastResults = null;
+let deliveryMode = 'delivery';
+
+/* ── QUIZ ── */
+function startQuiz() {
+  hide('hero'); hide('trust-strip'); show('quiz-section');
+  renderQuestion();
+}
+function goDirectOrder() {
+  hide('hero'); hide('trust-strip');
+  lastResults = null;
+  showOrderForm([]);
+}
+function renderQuestion() {
+  const q = questions[current];
+  const pct = Math.round(((current+1)/questions.length)*100);
+  document.getElementById('progress-label').textContent = `Question ${current+1} of ${questions.length}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+  document.getElementById('btn-back').style.visibility = current===0?'hidden':'visible';
+  const isTwoCol = q.options.length===4;
+  document.getElementById('question-card').innerHTML = `
+    <div class="q-number">Question ${current+1}</div>
+    <h2>${q.q}</h2>
+    <p class="q-sub">${q.sub}</p>
+    <div class="options-grid ${isTwoCol?'':'single-col'}">
+      ${q.options.map(opt=>`
+        <button class="option-btn ${answers[q.id]===opt.value?'selected':''}" onclick="selectOption('${opt.value}',this)">
+          <span class="option-icon">${opt.icon}</span>
+          <div class="option-text"><strong>${opt.label}</strong>${opt.desc?`<small>${opt.desc}</small>`:''}</div>
+        </button>`).join('')}
+    </div>`;
+  selected = answers[q.id]||null;
+  updateNextBtn();
+}
+function selectOption(value,el) {
+  document.querySelectorAll('.option-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  selected = value;
+  answers[questions[current].id] = value;
+  updateNextBtn();
+}
+function updateNextBtn() {
+  document.getElementById('btn-next').classList.toggle('active', !!selected);
+}
+function goNext() {
+  if (!selected) return;
+  if (current < questions.length-1) { current++; selected=null; renderQuestion(); }
+  else showLoading();
+}
+function goBack() {
+  if (current>0) { current--; selected=answers[questions[current].id]||null; renderQuestion(); updateNextBtn(); }
+}
+function showLoading() {
+  hide('quiz-section'); show('loading-section');
+  setTimeout(()=>getAIResults(), 1400);
+}
+
+/* ── AI RESULTS ── */
+async function getAIResults() {
+  const answerSummary = `Main goal: ${answers.goal}\nShopping for: ${answers.gender}\nBiggest challenge: ${answers.challenge}\nPreferred timing: ${answers.timing}\nInterested in skin/anti-ageing: ${answers.skin}\nWellness experience: ${answers.routine}`;
+  const prompt = `You are a warm wellness advisor for Blossom Wellness — a South African wellness brand.
+A customer completed a quiz. Based on their answers, provide:
+1. A short personalised wellness insight (2-3 sentences, warm and empowering, address them as "you")
+2. Top 4 product recommendations from: ${allProductNames.join(', ')}
+3. A 1-sentence reason for each and a match percentage (60-99%)
+
+Customer answers:
+${answerSummary}
+
+Respond ONLY in this exact JSON (no markdown, no extra text):
+{"headline":"short personalised headline max 8 words","subline":"one sentence describing their wellness profile","insight":"personalised 2-3 sentence wellness insight","products":[{"name":"exact product name","reason":"why it suits them","match":95,"top":true},{"name":"exact product name","reason":"reason","match":88,"top":false},{"name":"exact product name","reason":"reason","match":82,"top":false},{"name":"exact product name","reason":"reason","match":74,"top":false}]}`;
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const data = await res.json();
+    const text = data.content.map(i=>i.text||"").join("");
+    const parsed = JSON.parse(text.replace(/```json|```/g,"").trim());
+    showResults(parsed);
+  } catch(e) { showFallbackResults(); }
+}
+
+function showResults(data) {
+  lastResults = data;
+  hide('loading-section'); show('results-section');
+  document.getElementById('results-headline').textContent = data.headline||"Your Blossom Routine";
+  document.getElementById('results-sub').textContent = data.subline||"";
+  document.getElementById('ai-insight').innerHTML = data.insight||"";
+  // WA direct link
+  const pNames = data.products.map(p=>`• ${p.name}`).join('\n');
+  const waMsg = `Hi Blossom! 🌸 I completed the wellness quiz.\n\nMy matches:\n${pNames}\n\nI'd like to place an order!`;
+  document.getElementById('wa-direct-btn').dataset.waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+  document.getElementById('products-grid').innerHTML = data.products.map(p=>{
+    const cat = productCatalog[p.name];
+    const emoji = cat?cat.emoji:"🌸";
+    return `<div class="product-card ${p.top?'top-pick':''}">
+      <span class="product-emoji">${emoji}</span>
+      <div class="product-name">${p.name}</div>
+      <div class="product-reason">${p.reason}</div>
+      <div class="match-bar"><div class="match-fill" style="width:${p.match}%"></div></div>
+      <div class="match-pct">${p.match}% match for you</div>
+    </div>`;
+  }).join('');
+}
+
+function openWaDirect() {
+  const link = document.getElementById('wa-direct-btn').dataset.waLink || `https://wa.me/${WA_NUMBER}`;
+  window.open(link, '_blank');
+}
+
+function showFallbackResults() {
+  showResults({
+    headline:"Your Blossom Routine",
+    subline:"Here are the products matched to your wellness goals.",
+    insight:"Based on what you've shared, your body is ready for targeted support. The right wellness routine isn't one-size-fits-all — it's built around <strong>your</strong> goals, your rhythms, and your lifestyle.",
+    products:[
+      {name:"Shrink AM",reason:"Kickstarts fat-burning in the morning and curbs cravings all day.",match:94,top:true},
+      {name:"Gut Cleanse",reason:"Clears out what's slowing your body down and restores digestive comfort.",match:86,top:false},
+      {name:"CraveBlock Drops",reason:"Helps you stay in control of food urges throughout the day.",match:79,top:false},
+      {name:"Gfrag Magnesium Powder",reason:"Supports better sleep and recovery so you wake up energised.",match:71,top:false},
+    ]
+  });
+}
+
+/* ── ORDER FORM ── */
+function goToOrderForm() {
+  const preloaded = lastResults ? lastResults.products.map(p=>p.name) : [];
+  hide('results-section');
+  showOrderForm(preloaded);
+}
+
+function showOrderForm(preloadedProducts) {
+  const itemsEl = document.getElementById('order-items');
+  itemsEl.innerHTML = '';
+  const startList = preloadedProducts.length > 0 ? preloadedProducts : [''];
+  startList.forEach(name => addOrderItem(name));
+  setDelivery('delivery');
+  show('order-section');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildProductSelect(selected='') {
+  return `<select>
+    <option value="">— Select product —</option>
+    ${allProductNames.map(n=>`<option value="${n}" ${n===selected?'selected':''}>${productCatalog[n].emoji} ${n}</option>`).join('')}
+  </select>`;
+}
+
+function addOrderItem(preselect='') {
+  const row = document.createElement('div');
+  row.className = 'order-item-row';
+  row.innerHTML = `
+    ${buildProductSelect(preselect)}
+    <input type="number" min="1" max="99" value="1" title="Quantity"/>
+    <button class="btn-remove-item" onclick="removeItem(this)" title="Remove">✕</button>`;
+  document.getElementById('order-items').appendChild(row);
+}
+
+function removeItem(btn) {
+  const rows = document.querySelectorAll('.order-item-row');
+  if (rows.length > 1) btn.parentElement.remove();
+}
+
+function setDelivery(mode) {
+  deliveryMode = mode;
+  document.getElementById('btn-delivery').classList.toggle('active', mode==='delivery');
+  document.getElementById('btn-collect').classList.toggle('active', mode==='collect');
+  document.getElementById('address-fields').style.display = mode==='delivery'?'block':'none';
+  document.getElementById('collect-note').style.display = mode==='collect'?'block':'none';
+}
+
+function submitOrder() {
+  const name = document.getElementById('ord-name').value.trim();
+  const phone = document.getElementById('ord-phone').value.trim();
+  if (!name) { alert('Please enter your name.'); return; }
+  if (!phone) { alert('Please enter your WhatsApp / phone number.'); return; }
+
+  const rows = document.querySelectorAll('.order-item-row');
+  const items = [];
+  let hasProduct = false;
+  rows.forEach(row => {
+    const sel = row.querySelector('select').value;
+    const qty = row.querySelector('input[type="number"]').value;
+    if (sel) { items.push(`• ${sel} × ${qty}`); hasProduct = true; }
+  });
+  if (!hasProduct) { alert('Please select at least one product.'); return; }
+
+  let deliveryLine = '';
+  if (deliveryMode === 'delivery') {
+    const street = document.getElementById('ord-street').value.trim();
+    const suburb = document.getElementById('ord-suburb').value.trim();
+    const city = document.getElementById('ord-city').value.trim();
+    if (!street || !suburb || !city) { alert('Please fill in your full delivery address.'); return; }
+    deliveryLine = `📦 Delivery to:\n${street}, ${suburb}, ${city}`;
+  } else {
+    deliveryLine = `🏪 Collection (address to be confirmed by Blossom)`;
+  }
+
+  const notes = document.getElementById('ord-notes').value.trim();
+  const ref = 'BL-' + Date.now().toString().slice(-6);
+
+  const msg = `🌸 *NEW BLOSSOM ORDER* — ${ref}
+
+👤 *Name:* ${name}
+📱 *Phone:* ${phone}
+
+🛒 *Products:*
+${items.join('\n')}
+
+${deliveryLine}${notes?`\n\n📝 *Notes:* ${notes}`:''}
+
+_Order placed via Blossom Wellness website_`;
+
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, '_blank');
+
+  hide('order-section');
+  document.getElementById('order-ref-num').textContent = `#${ref}`;
+  show('success-section');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBackToResults() {
+  hide('order-section');
+  if (lastResults) show('results-section');
+  else { show('hero'); show('trust-strip'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── RESET ── */
+function resetQuiz() {
+  current=0; answers={}; selected=null; lastResults=null;
+  hide('results-section'); show('hero'); show('trust-strip');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetAll() {
+  current=0; answers={}; selected=null; lastResults=null;
+  hide('success-section'); show('hero'); show('trust-strip');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── HELPERS ── */
+function show(id) {
+  const el = document.getElementById(id) || document.querySelector('.'+id);
+  if (el) el.style.display = (id==='trust-strip')?'flex':'block';
+}
+function hide(id) {
+  const el = document.getElementById(id) || document.querySelector('.'+id);
+  if (el) el.style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelector('.trust-strip').id = 'trust-strip';
+});
+</script>
+</body>
+</html>
